@@ -9,6 +9,8 @@ import net.lab1024.sa.base.common.domain.ValidateList;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import net.lab1024.sa.base.common.domain.ResponseDTO;
+import java.util.List;
+import java.util.Map;
 import net.lab1024.sa.base.common.domain.PageResult;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -67,5 +69,17 @@ public class ScoreController {
     @SaCheckPermission("score:delete")
     public ResponseDTO<String> batchDelete(@PathVariable Long id) {
         return scoreService.delete(id);
+    }
+
+    @Operation(summary = "班级导出统计 @author loong")
+    @GetMapping("/score/exportStats")
+    public ResponseDTO<List<Map<String, Object>>> exportStats() {
+        return scoreService.queryExportStats();
+    }
+
+    @Operation(summary = "课程属性使用分布 @author loong")
+    @GetMapping("/score/attributeStats")
+    public ResponseDTO<List<Map<String, Object>>> attributeStats() {
+        return scoreService.queryAttributeStats();
     }
 }

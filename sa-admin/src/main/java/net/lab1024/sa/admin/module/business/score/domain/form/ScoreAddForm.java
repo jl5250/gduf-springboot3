@@ -26,4 +26,7 @@ public class ScoreAddForm {
     @Schema(description = "班级名称")
     private String majorName;
 
+    @Schema(description = "课程属性筛选（逗号分隔）")
+    private String courseAttributes;
+
 }

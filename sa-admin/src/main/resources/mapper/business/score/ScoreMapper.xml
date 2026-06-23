@@ -10,7 +10,8 @@
         t_score_export.major_id,
         t_score_export.major_name,
         t_score_export.create_time,
-        t_score_export.create_by
+        t_score_export.create_by,
+        t_score_export.course_attributes
     </sql>
 
     <!-- 分页查询 -->
@@ -33,5 +34,34 @@
         ORDER BY t_score_export.create_time DESC
     </select>
 
+    <!-- 班级导出统计 -->
+    <select id="queryExportStats" resultType="java.util.Map">
+        SELECT
+            major_name AS majorName,
+            COUNT(*) AS exportCount,
+            MAX(create_time) AS lastExportTime,
+            SUBSTRING_INDEX(GROUP_CONCAT(file ORDER BY create_time DESC), ',', 1) AS lastFile,
+            SUBSTRING_INDEX(GROUP_CONCAT(post_name ORDER BY create_time DESC), ',', 1) AS lastPostName
+        FROM t_score_export
+        GROUP BY major_name
+        ORDER BY exportCount DESC, lastExportTime DESC
+    </select>
+
+    <!-- 课程属性使用分布 -->
+    <select id="queryAttributeStats" resultType="java.util.Map">
+        SELECT
+            TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(t_score_export.course_attributes, ',', n.n), ',', -1)) AS attrName,
+            COUNT(*) AS useCount
+        FROM t_score_export
+        CROSS JOIN (
+            SELECT 1 AS n UNION SELECT 2 UNION SELECT 3 UNION SELECT 4
+            UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8
+        ) n
+        WHERE t_score_export.course_attributes IS NOT NULL
+          AND t_score_export.course_attributes != ''
+          AND n.n &lt;= 1 + LENGTH(t_score_export.course_attributes) - LENGTH(REPLACE(t_score_export.course_attributes, ',', ''))
+        GROUP BY attrName
+        ORDER BY useCount DESC
+    </select>
 
 </mapper>

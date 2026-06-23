@@ -57,4 +57,9 @@ public class ScoreEntity {
      */
     private String createBy;
 
+    /**
+     * 课程属性筛选（逗号分隔）
+     */
+    private String courseAttributes;
+
 }

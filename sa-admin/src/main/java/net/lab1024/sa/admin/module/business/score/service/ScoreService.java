@@ -1,6 +1,7 @@
 package net.lab1024.sa.admin.module.business.score.service;
 
 import java.util.List;
+import java.util.Map;
 import net.lab1024.sa.admin.module.business.score.dao.ScoreDao;
 import net.lab1024.sa.admin.module.business.score.domain.entity.ScoreEntity;
 import net.lab1024.sa.admin.module.business.score.domain.form.ScoreAddForm;
@@ -89,5 +90,19 @@ public class ScoreService {
 
         scoreDao.deleteById(id);
         return ResponseDTO.ok();
+    }
+
+    /**
+     * 班级导出统计
+     */
+    public ResponseDTO<List<Map<String, Object>>> queryExportStats() {
+        return ResponseDTO.ok(scoreDao.queryExportStats());
+    }
+
+    /**
+     * 课程属性使用分布
+     */
+    public ResponseDTO<List<Map<String, Object>>> queryAttributeStats() {
+        return ResponseDTO.ok(scoreDao.queryAttributeStats());
     }
 }

@@ -1,6 +1,7 @@
 package net.lab1024.sa.admin.module.business.score.dao;
 
 import java.util.List;
+import java.util.Map;
 import net.lab1024.sa.admin.module.business.score.domain.entity.ScoreEntity;
 import net.lab1024.sa.admin.module.business.score.domain.form.ScoreQueryForm;
 import net.lab1024.sa.admin.module.business.score.domain.vo.ScoreVO;
@@ -23,11 +24,17 @@ public interface ScoreDao extends BaseMapper<ScoreEntity> {
 
     /**
      * 分页 查询
-     *
-     * @param page
-     * @param queryForm
-     * @return
      */
     List<ScoreVO> queryPage(Page page, @Param("queryForm") ScoreQueryForm queryForm);
+
+    /**
+     * 班级导出统计（按 majorName 分组）
+     */
+    List<Map<String, Object>> queryExportStats();
+
+    /**
+     * 课程属性使用分布统计
+     */
+    List<Map<String, Object>> queryAttributeStats();
 
 }

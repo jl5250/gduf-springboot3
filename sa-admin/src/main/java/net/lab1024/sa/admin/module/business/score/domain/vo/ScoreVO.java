@@ -37,4 +37,7 @@ public class ScoreVO {
     @Schema(description = "操作者")
     private String createBy;
 
+    @Schema(description = "课程属性筛选（逗号分隔）")
+    private String courseAttributes;
+
 }
