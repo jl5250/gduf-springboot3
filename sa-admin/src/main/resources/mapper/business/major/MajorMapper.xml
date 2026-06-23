@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="net.lab1024.sa.admin.module.business.major.dao.MajorDao">
+
+    <!-- 查询结果列 -->
+    <sql id="base_columns">
+        t_major.id,
+        t_major.grade_id,
+        t_major.major_id,
+        t_major.major_enid,
+        t_major.major_name,
+        t_major.major_Campus,
+        t_major.major_specialized
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="queryPage" resultType="net.lab1024.sa.admin.module.business.major.domain.vo.MajorVO">
+        SELECT
+        <include refid="base_columns"/>
+        FROM t_major
+        <where>
+            <if test="queryForm.keywords != null and queryForm.keywords != ''">
+                AND (t_major.grade_id LIKE CONCAT('%', #{queryForm.keywords}, '%')
+                     OR t_major.major_enid LIKE CONCAT('%', #{queryForm.keywords}, '%'))
+            </if>
+        </where>
+        ORDER BY t_major.grade_id DESC, t_major.major_enid DESC
+    </select>
+
+    <!-- 批量插入 -->
+    <insert id="insertBatch">
+        INSERT INTO t_major (grade_id, major_id, major_enid, major_name, major_Campus, major_specialized)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.gradeId}, #{item.majorId}, #{item.majorEnid}, #{item.majorName}, #{item.majorCampus}, #{item.majorSpecialized})
+        </foreach>
+    </insert>
+
+</mapper>

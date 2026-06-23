@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="net.lab1024.sa.admin.module.business.score.dao.ScoreDao">
+
+    <!-- 查询结果列 -->
+    <sql id="base_columns">
+        t_score_export.id,
+        t_score_export.post_name,
+        t_score_export.file,
+        t_score_export.major_id,
+        t_score_export.major_name,
+        t_score_export.create_time,
+        t_score_export.create_by
+    </sql>
+
+    <!-- 分页查询 -->
+    <select id="queryPage" resultType="net.lab1024.sa.admin.module.business.score.domain.vo.ScoreVO">
+        SELECT
+        <include refid="base_columns"/>
+        FROM t_score_export
+        <where>
+            <!--关键字查询-->
+            <if test="queryForm.keywords != null and queryForm.keywords != ''">
+                AND (
+                  INSTR(t_score_export.file,#{queryForm.keywords})
+                  OR INSTR(t_score_export.post_name,#{queryForm.keywords})
+                  OR INSTR(t_score_export.create_by,#{queryForm.keywords})
+                  OR INSTR(t_score_export.major_name,#{queryForm.keywords})
+                  OR INSTR(t_score_export.major_id,#{queryForm.keywords})
+                )
+            </if>
+        </where>
+        ORDER BY t_score_export.create_time DESC
+    </select>
+
+
+</mapper>
